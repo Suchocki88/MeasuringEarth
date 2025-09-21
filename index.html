@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Shadows Earth Measurement - Standards Alignment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background-color: #f8f9fa;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.2em;
+        }
+        
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .activity-overview {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .overview-item {
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #e67e22;
+        }
+        
+        .overview-label {
+            font-weight: bold;
+            color: #d35400;
+            margin-bottom: 5px;
+        }
+        
+        .selector-container {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .state-selector {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            background-color: white;
+            margin-bottom: 20px;
+        }
+        
+        .state-selector:focus {
+            outline: none;
+            border-color: #e67e22;
+        }
+        
+        .standards-display {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 20px;
+            min-height: 200px;
+            white-space: pre-wrap;
+            font-family: inherit;
+            line-height: 1.6;
+        }
+        
+        .standards-title {
+            font-weight: bold;
+            color: #d35400;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .standard-item {
+            background: white;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #e67e22;
+        }
+        
+        .standard-code {
+            font-weight: bold;
+            color: #d35400;
+            margin-bottom: 5px;
+        }
+        
+        .standard-description {
+            margin-bottom: 10px;
+        }
+        
+        .alignment-note {
+            font-style: italic;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .coverage-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .full-coverage {
+            background-color: #00b894;
+            color: white;
+        }
+        
+        .partial-coverage {
+            background-color: #fdcb6e;
+            color: #2d3436;
+        }
+        
+        .related-coverage {
+            background-color: #6c5ce7;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Measuring Earth Through Solar Shadows</h1>
+        <p>Standards Alignment Tool for Solar Incidence and Earth Geometry</p>
+    </div>
+
+    <div class="activity-overview">
+        <h2>Activity Overview</h2>
+        <p>Students use solar shadow measurements to calculate Earth's size and explore geometric relationships that govern seasonal changes. This hands-on investigation combines trigonometry, Earth science, and historical scientific methods to understand solar incidence angles and their effects on climate and energy distribution.</p>
+        
+        <div class="overview-grid">
+            <div class="overview-item">
+                <div class="overview-label">Grade Level</div>
+                High School (9-12)
+            </div>
+            <div class="overview-item">
+                <div class="overview-label">Duration</div>
+                90-120 minutes (or 2-3 class periods)
+            </div>
+            <div class="overview-item">
+                <div class="overview-label">Subject Areas</div>
+                Earth Science, Mathematics, Physics
+            </div>
+            <div class="overview-item">
+                <div class="overview-label">Key Concepts</div>
+                Solar incidence angles, Earth's geometry, seasonal changes, mathematical modeling
+            </div>
+        </div>
+    </div>
+
+    <div class="selector-container">
+        <h2>Select Your State Standards</h2>
+        <p>Choose your state from the dropdown menu below to see how this activity aligns with your science standards:</p>
+        
+        <select class="state-selector" id="stateSelector" onchange="showStandards()">
+            <option value="">-- Select Your State --</option>
+            <option value="mississippi">Mississippi</option>
+            <option value="ngss">NGSS States (Multi-State)</option>
+            <option value="texas">Texas (TEKS)</option>
+            <option value="california">California</option>
+            <option value="florida">Florida</option>
+            <option value="newyork">New York</option>
+            <option value="virginia">Virginia</option>
+            <option value="northcarolina">North Carolina</option>
+            <option value="georgia">Georgia</option>
+            <option value="ohio">Ohio</option>
+        </select>
+        
+        <div id="standardsDisplay" class="standards-display">
+            Please select a state to view aligned standards.
+        </div>
+    </div>
+
+    <script>
+        const standardsData = {
+            mississippi: {
+                title: "Mississippi Science Standards",
+                standards: [
+                    {
+                        code: "ESS.3.1",
+                        description: "Use mathematical representations (e.g., latitude, longitude, and maps) to calculate the angle of noon solar incidence and relate the value to day length, distribution of sunlight, and seasonal change.",
+                        alignment: "Students directly calculate noon solar incidence angles using shadow measurements and trigonometry. They explore how these angles relate to seasonal changes, energy distribution, and Earth's geometry through mathematical modeling.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "ESS.1.4",
+                        description: "Use mathematical representations to describe the solar system and analyze the role of gravity in orbital motions.",
+                        alignment: "Activity connects Earth's orbital position and axial tilt to seasonal solar incidence changes, demonstrating how Earth-Sun geometry affects energy distribution.",
+                        coverage: "partial"
+                    },
+                    {
+                        code: "MA.G.1",
+                        description: "Apply geometric concepts and properties to solve problems in mathematical and real-world contexts.",
+                        alignment: "Students apply trigonometry to calculate angles from shadow measurements and use geometric reasoning to understand Earth's spherical coordinate system.",
+                        coverage: "full"
+                    }
+                ]
+            },
+            ngss: {
+                title: "Next Generation Science Standards (NGSS)",
+                standards: [
+                    {
+                        code: "HS-ESS1-4",
+                        description: "Use mathematical or computational representations to predict the motion of orbiting objects in the solar system.",
+                        alignment: "Students use mathematical representations to understand how Earth's orbital position and axial tilt create seasonal variations in solar incidence angles.",
+                        coverage: "partial"
+                    },
+                    {
+                        code: "HS-ESS2-4",
+                        description: "Use a model to describe how variations in the flow of energy into and out of Earth's systems result in changes in climate.",
+                        alignment: "Activity demonstrates how solar incidence angle variations affect energy input to Earth's surface, connecting to seasonal climate patterns and energy distribution.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "HS-ETS1-4",
+                        description: "Use a computer simulation to model the impacts of proposed solutions to a complex real-world problem.",
+                        alignment: "Students create physical models (globe with shadows) to simulate and analyze Earth's geometry and solar energy relationships.",
+                        coverage: "partial"
+                    },
+                    {
+                        code: "MP.4",
+                        description: "Model with mathematics.",
+                        alignment: "Students use trigonometric functions, geometric relationships, and coordinate systems to model Earth's size and solar energy distribution patterns.",
+                        coverage: "full"
+                    }
+                ]
+            },
+            texas: {
+                title: "Texas Essential Knowledge and Skills (TEKS)",
+                standards: [
+                    {
+                        code: "ESS.8.A",
+                        description: "Describe components of the universe, including stars, nebulae, and galaxies, and use models such as the Hertzsprung-Russell diagram for classification.",
+                        alignment: "Students use the Sun as a model star to understand how stellar energy affects planetary systems and seasonal energy distribution patterns.",
+                        coverage: "related"
+                    },
+                    {
+                        code: "ESS.11.A",
+                        description: "Analyze and evaluate how natural processes and human activity within and among Earth's systems affect equilibrium and change.",
+                        alignment: "Activity demonstrates how Earth's axial tilt and orbital geometry create natural cycles of energy input that drive seasonal changes and climate patterns.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "GEOM.1.A",
+                        description: "Develop geometric relationships and use geometric properties to solve problems.",
+                        alignment: "Students apply trigonometric relationships and spherical geometry to calculate angles and Earth measurements from shadow data.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "PHYS.7.C",
+                        description: "Analyze and explain everyday examples that illustrate the laws of thermodynamics, including the law of conservation of energy and the law of entropy.",
+                        alignment: "Students explore how solar energy distribution varies with incidence angle, connecting to energy transfer and seasonal heating patterns.",
+                        coverage: "partial"
+                    }
+                ]
+            },
+            california: {
+                title: "California Environmental Principles and Concepts",
+                standards: [
+                    {
+                        code: "EP&C.I",
+                        description: "People depend on natural systems for resources.",
+                        alignment: "Students explore how solar energy resources vary with geographic location and season, connecting to renewable energy considerations and climate patterns.",
+                        coverage: "partial"
+                    },
+                    {
+                        code: "HS-ESS1-4",
+                        description: "Use mathematical or computational representations to predict the motion of orbiting objects in the solar system.",
+                        alignment: "Students use mathematical models to understand how Earth's position and orientation affect solar energy receipt throughout the year.",
+                        coverage: "partial"
+                    },
+                    {
+                        code: "HS-ESS2-4",
+                        description: "Use a model to describe how variations in the flow of energy into and out of Earth's systems result in changes in climate.",
+                        alignment: "Activity directly models how solar incidence angle variations affect energy input to Earth's surface, driving seasonal and climate changes.",
+                        coverage: "full"
+                    }
+                ]
+            },
+            florida: {
+                title: "Florida Standards - Science",
+                standards: [
+                    {
+                        code: "SC.912.E.5.4",
+                        description: "Explain the physical properties of the Sun and its relationship to Earth.",
+                        alignment: "Students investigate the Sun-Earth relationship through direct measurement of solar angles and their effects on energy distribution and seasonal patterns.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "SC.912.E.7.1",
+                        description: "Analyze the movement of matter and energy through the different biogeochemical cycles, including water and carbon.",
+                        alignment: "Activity connects solar energy input variations to the energy component of biogeochemical cycles and seasonal ecosystem changes.",
+                        coverage: "partial"
+                    },
+                    {
+                        code: "SC.912.P.10.1",
+                        description: "Differentiate among the various forms of energy and recognize that they can be transformed from one form to others.",
+                        alignment: "Students explore how electromagnetic energy from the Sun is distributed on Earth's surface and how this distribution varies with geometry and season.",
+                        coverage: "partial"
+                    }
+                ]
+            },
+            newyork: {
+                title: "New York State Learning Standards - Science",
+                standards: [
+                    {
+                        code: "HS-ESS1-4",
+                        description: "Use mathematical or computational representations to predict the motion of orbiting objects in the solar system.",
+                        alignment: "Students use mathematical representations to understand how Earth's orbital characteristics and axial tilt create predictable patterns in solar incidence.",
+                        coverage: "partial"
+                    },
+                    {
+                        code: "HS-ESS2-4",
+                        description: "Use a model to describe how variations in the flow of energy into and out of Earth's systems result in changes in climate.",
+                        alignment: "Activity demonstrates how geometric variations in solar incidence angle directly affect energy flow into Earth's systems, driving climate and seasonal changes.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "A.CED.3",
+                        description: "Represent constraints by systems of linear inequalities and interpret solutions as viable or non-viable options in a modeling context.",
+                        alignment: "Students use mathematical modeling to represent Earth's geometry and interpret the constraints that latitude places on distance measurements.",
+                        coverage: "partial"
+                    }
+                ]
+            },
+            virginia: {
+                title: "Virginia Science Standards of Learning",
+                standards: [
+                    {
+                        code: "ES.1",
+                        description: "The student will plan and conduct investigations in which data are organized, communicated, and analyzed using various methods.",
+                        alignment: "Students collect shadow measurement data, organize calculations systematically, and analyze geometric relationships to understand Earth's size and energy distribution.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "ES.2",
+                        description: "The student will demonstrate an understanding of the nature of science and scientific reasoning and logic.",
+                        alignment: "Students experience how historical scientific methods (like Eratosthenes') use mathematical reasoning to understand Earth's properties through systematic observation.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "ES.11",
+                        description: "The student will investigate and understand that solar energy drives most natural processes within the atmosphere, hydrosphere, and biosphere.",
+                        alignment: "Activity demonstrates how solar energy input varies with incidence angle and season, driving natural processes and climate patterns.",
+                        coverage: "full"
+                    }
+                ]
+            },
+            northcarolina: {
+                title: "North Carolina Essential Standards - Science",
+                standards: [
+                    {
+                        code: "EEn.1.1.2",
+                        description: "Explain how processes and forces affect the lithosphere.",
+                        alignment: "Students explore how solar energy distribution affects Earth's surface systems, though the primary focus is on geometric relationships rather than lithospheric processes.",
+                        coverage: "related"
+                    },
+                    {
+                        code: "EEn.2.1.1",
+                        description: "Analyze the cycling of matter and flow of energy within the atmosphere and hydrosphere.",
+                        alignment: "Activity demonstrates how solar energy input varies with Earth's geometry, affecting energy flow patterns that drive atmospheric and hydrospheric cycles.",
+                        coverage: "partial"
+                    },
+                    {
+                        code: "Math.NC.G.SRT.8",
+                        description: "Use trigonometric ratios and the Pythagorean Theorem to solve right triangles in applied problems.",
+                        alignment: "Students apply trigonometric ratios to calculate solar incidence angles from shadow measurements, solving real-world geometric problems.",
+                        coverage: "full"
+                    }
+                ]
+            },
+            georgia: {
+                title: "Georgia Standards of Excellence - Science",
+                standards: [
+                    {
+                        code: "SES1.a",
+                        description: "Analyze the origin and history of the universe and solar system, including the formation of Earth.",
+                        alignment: "Students explore Earth's position in the solar system and how Earth-Sun geometric relationships affect energy distribution and seasonal patterns.",
+                        coverage: "partial"
+                    },
+                    {
+                        code: "SES5.c",
+                        description: "Relate the transfer of energy from the sun to weather and climate patterns.",
+                        alignment: "Activity directly demonstrates how solar energy transfer varies with incidence angle and season, connecting to weather and climate pattern formation.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "MGSE9-12.G.SRT.8",
+                        description: "Use trigonometric ratios and the Pythagorean Theorem to solve right triangles in applied problems.",
+                        alignment: "Students use trigonometric functions to calculate solar incidence angles from shadow measurements, applying mathematical concepts to real-world problems.",
+                        coverage: "full"
+                    }
+                ]
+            },
+            ohio: {
+                title: "Ohio Learning Standards - Science",
+                standards: [
+                    {
+                        code: "ES.ESS.2",
+                        description: "The hydrologic cycle illustrates the changing states of water as it moves through the lithosphere, biosphere, hydrosphere and atmosphere.",
+                        alignment: "Students explore how solar energy input variations drive the energy component of the hydrologic cycle through seasonal heating and cooling patterns.",
+                        coverage: "partial"
+                    },
+                    {
+                        code: "ES.ESS.5",
+                        description: "Earth's systems interact, resulting in a state of balance over time.",
+                        alignment: "Activity demonstrates how Earth's geometric relationship with the Sun creates systematic energy input patterns that drive interactions between Earth's systems.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "G.SRT.8",
+                        description: "Use trigonometric ratios and the Pythagorean Theorem to solve right triangles in applied problems.",
+                        alignment: "Students apply trigonometric ratios to calculate solar angles from shadow measurements, using mathematical tools to solve geometric problems.",
+                        coverage: "full"
+                    }
+                ]
+            }
+        };
+
+        function showStandards() {
+            const selector = document.getElementById('stateSelector');
+            const display = document.getElementById('standardsDisplay');
+            const selectedState = selector.value;
+            
+            if (!selectedState) {
+                display.innerHTML = "Please select a state to view aligned standards.";
+                return;
+            }
+            
+            const stateData = standardsData[selectedState];
+            let html = `<div class="standards-title">${stateData.title}</div>`;
+            
+            stateData.standards.forEach(standard => {
+                const coverageClass = `${standard.coverage}-coverage`;
+                const coverageText = standard.coverage.charAt(0).toUpperCase() + standard.coverage.slice(1) + ' Coverage';
+                
+                html += `
+                    <div class="standard-item">
+                        <div class="standard-code">
+                            ${standard.code}
+                            <span class="coverage-badge ${coverageClass}">${coverageText}</span>
+                        </div>
+                        <div class="standard-description">${standard.description}</div>
+                        <div class="alignment-note"><strong>Alignment:</strong> ${standard.alignment}</div>
+                    </div>
+                `;
+            });
+            
+            display.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
